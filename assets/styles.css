@@ -33,7 +33,7 @@ body {
   top: 12px;
 }
 
-main, footer {
+main {
   width: min(74rem, calc(100% - 5rem)); /* shared header frame */
   margin-inline: auto;
 }
@@ -336,21 +336,6 @@ main { padding-top: 1.75rem; }
   font-weight: 600;
 }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 36px;
-  padding-top: 13px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 12px;
-}
-
-footer p {
-  margin: 0;
-}
-
 .dialog-kicker {
   margin: 0 42px 3px 0;
   color: var(--muted);
@@ -454,7 +439,7 @@ footer p {
     padding-bottom: 32px;
   }
 
-  main, footer {
+  main {
     width: min(100% - 28px, 1200px);
   }
 
@@ -545,13 +530,6 @@ footer p {
     grid-column: auto;
   }
 
-  footer {
-    display: block;
-  }
-
-  footer p + p {
-    margin-top: 5px;
-  }
 }
 
 @media print {

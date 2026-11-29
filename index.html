@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio" />
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20260930-header-home" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261129-no-footer" />
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#results">Skip to items</a>
@@ -33,7 +33,6 @@
     <header class="site-header site-header--identity">
       <div class="site-brand"><img class="site-mark" src="https://jehlp.net/site-theme/v2/marks/bl2.png" width="32" height="32" alt=""><h1 class="site-title">Borderlands 2 Armory</h1></div>
       <nav aria-label="Site links">
-        <a href="#about">Sources</a>
         <span class="site-utility-pair">
           <a class="site-home" href="https://jehlp.net/" aria-label="Home — jehlp.net" title="Home — jehlp.net"><span aria-hidden="true">✳</span></a>
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Use dark theme" aria-pressed="false">◐</button>
@@ -44,7 +43,7 @@
     <main>
       <section class="toolbar ui-toolbar" aria-label="Search and sorting controls">
         <label class="search-control ui-field ui-field--search" for="weapon-search">
-          <span>Search</span>
+          <span class="sr-only">Search</span>
           <input
             id="weapon-search"
             type="search"
@@ -54,7 +53,7 @@
           <kbd>⌘K</kbd>
         </label>
         <label class="sort-control ui-field">
-          <span>Sort</span>
+          <span class="sr-only">Sort</span>
           <select id="sort-select" data-ui-select>
             <option value="release">Release order</option>
             <option value="name">Name A–Z</option>
@@ -111,15 +110,6 @@
         </section>
       </section>
     </main>
-
-    <footer id="about">
-      <p>Researched July 22, 2026</p>
-      <p>
-        <a href="https://www.lootlemon.com/db/borderlands-2/weapons" target="_blank" rel="noreferrer">Lootlemon</a>
-        · <a href="https://borderlands.fandom.com/wiki/Borderlands_2" target="_blank" rel="noreferrer">Borderlands Wiki</a>
-        · <a href="https://github.com/JWKNT/bl2">Source</a>
-      </p>
-    </footer>
 
     <dialog class="weapon-dialog ui-dialog" data-dialog id="weapon-dialog" aria-labelledby="dialog-title">
       <form method="dialog" id="weapon-dismiss" class="ui-dialog-dismiss"><button id="dialog-close" aria-label="Close item details">×</button></form>
