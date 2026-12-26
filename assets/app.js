@@ -147,6 +147,11 @@
     const rate = primaryRate(weapon);
     const extraRates = Math.max(0, weapon.rates.length - 1);
     const extraSources = Math.max(0, weapon.sources.length - 1);
+    const rateNote = [
+      rate.name !== source.name || extraRates || extraSources ? rate.name : "",
+      extraRates ? `+${extraRates} route${extraRates === 1 ? "" : "s"}` : "",
+    ].filter(Boolean).join(" · ");
+    const type = [weapon.manufacturer, weapon.type].filter(value => value && value !== "—").join(" · ");
     return `
       <tr class="weapon-row" data-id="${escapeHtml(weapon.id)}" data-rarity="${escapeHtml(weapon.rarityKey)}">
         <td>
@@ -154,9 +159,8 @@
           <span class="content-tag">${escapeHtml(weapon.contentShort)}</span>
         </td>
         <td>
-          <span class="category-label">${escapeHtml(weapon.category)}</span>
-          <span class="rarity-badge">${escapeHtml(weapon.rarity)}</span>
-          <span class="meta-line">${escapeHtml(weapon.manufacturer)} · ${escapeHtml(weapon.type)}</span>
+          <span class="rarity-badge">${escapeHtml(weapon.rarity)}</span> <span class="category-label">${escapeHtml(weapon.category)}</span>
+          <span class="meta-line">${escapeHtml(type)}</span>
         </td>
         <td>
           <span class="source-name">${escapeHtml(source.name)}${extraSources ? ` +${extraSources}` : ""}</span>
@@ -164,7 +168,7 @@
         </td>
         <td>
           <span class="rate-main">${escapeHtml(rate.value)}</span>
-          <span class="rate-more">${escapeHtml(rate.name)}${extraRates ? ` · +${extraRates} route${extraRates === 1 ? "" : "s"}` : ""}</span>
+          ${rateNote ? `<span class="rate-more">${escapeHtml(rateNote)}</span>` : ""}
         </td>
         <td><button class="details-button" type="button" data-open="${escapeHtml(weapon.id)}" aria-label="View ${escapeHtml(weapon.name)} details">→</button></td>
       </tr>`;
@@ -225,6 +229,7 @@
     els.rows.innerHTML = current.map(rowMarkup).join("");
     els.cards.innerHTML = current.map(cardMarkup).join("");
     els.count.textContent = String(current.length);
+    document.querySelector("#item-unit").textContent = current.length === 1 ? "item" : "items";
     els.empty.hidden = current.length > 0;
     document.querySelector(".weapon-table-wrap").hidden = current.length === 0;
     els.cards.hidden = current.length === 0;
@@ -236,9 +241,9 @@
     const weapon = weapons.find((item) => item.id === id);
     if (!weapon) return;
     els.dialogContent.innerHTML = `
-      <p class="dialog-kicker">${escapeHtml(weapon.contentShort)}</p>
       <h2 class="dialog-title" id="dialog-title">${escapeHtml(weapon.name)}</h2>
       <div class="dialog-meta" data-rarity="${escapeHtml(weapon.rarityKey)}">
+        <span>${escapeHtml(weapon.contentShort)}</span>
         <span>${escapeHtml(weapon.category)}</span>
         <span class="rarity-badge">${escapeHtml(weapon.rarity)}</span>
         <span>${escapeHtml(weapon.manufacturer)}</span>

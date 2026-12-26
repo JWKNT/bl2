@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio" />
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261129-no-footer" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-farming" />
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#results">Skip to items</a>
@@ -71,17 +71,13 @@
       <section class="armory" aria-label="Item database">
         <aside class="filters" id="filters" aria-label="Item filters">
           <div id="filter-groups"></div>
-          <div class="source-note">
-            <p>
-              Rates apply to the unmodified game.
-            </p>
-          </div>
           <button id="filter-apply" class="filter-apply" data-disclosure-close="results" type="button" hidden>Show results</button>
         </aside>
 
         <section class="results" id="results" tabindex="-1">
           <div class="results-toolbar">
-            <h2 role="status" aria-live="polite"><span id="result-count">245</span> items</h2>
+            <h2 role="status" aria-live="polite"><span id="result-count">245</span> <span id="item-unit">items</span></h2>
+            <span class="source-note">Rates apply to the unmodified game.</span>
           </div>
 
           <div class="active-chips" id="active-chips" aria-label="Active filters"></div>
@@ -91,9 +87,9 @@
               <thead>
                 <tr>
                   <th scope="col">Item</th>
-                  <th scope="col">Category / Rarity</th>
+                  <th scope="col">Type &amp; rarity</th>
                   <th scope="col">Source</th>
-                  <th scope="col">Rate</th>
+                  <th scope="col">Rate or cost</th>
                   <th scope="col"><span class="sr-only">Details</span></th>
                 </tr>
               </thead>
@@ -119,6 +115,6 @@
     </dialog>
 
     <script src="data/items.js?v=20260722.1"></script>
-    <script src="assets/app.js?v=20261003-controls"></script>
+    <script src="assets/app.js?v=20261225-farming"></script>
   </body>
 </html>
