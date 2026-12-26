@@ -259,6 +259,20 @@
     syncUrl();
   }
 
+  const elementPaths = {
+    kinetic: "M5 16 15 6l5-1-1 5L9 20zM8 13l4 4M4 7h5M3 11h2",
+    fire: "M12 2c1 6-7 7-7 13a7 7 0 0 0 14 0c0-3-1-5-3-7q0 4-3 5c2-5 1-8-1-11zM10 21q-2-4 2-6 4 3 2 6",
+    shock: "M14 2 4 14h7l-1 8L20 9h-7z",
+    corrosive: "M12 2 6 11a7 7 0 1 0 12 0zM9 14q0 3 3 3",
+    slag: "M3 9 8 3h8l5 6-9 13zM3 9h18M12 3 9 9l3 13 3-13-3-6",
+    explosive: "m12 2 2 7 6-3-3 6 5 2-6 1 1 6-5-4-5 4 1-6-6-1 5-2-3-6 6 3z"
+  };
+  function elementLabel(name) {
+    const path = elementPaths[name];
+    const icon = path ? `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>` : "";
+    return `<span data-element="${escapeHtml(name)}">${icon}${escapeHtml(name)}</span>`;
+  }
+
   function openWeapon(id, updateHash = true) {
     const weapon = weapons.find((item) => item.id === id);
     if (!weapon) return;
@@ -269,8 +283,8 @@
         <span><b class="rarity-badge">${escapeHtml(weapon.rarity)}</b> ${escapeHtml(weapon.category)}</span>
         ${type ? `<span>${escapeHtml(type)}</span>` : ""}
         <span>${escapeHtml(weapon.contentShort)}</span>
-        ${weapon.elements.length ? `<span>${escapeHtml(weapon.elements.join(", "))}</span>` : ""}
       </div>
+      ${weapon.elements.length ? `<div class="element-list">${weapon.elements.map(elementLabel).join("")}</div>` : ""}
       <div class="dialog-grid">
         <section class="dialog-section">
           <h3>Where to get it</h3>
