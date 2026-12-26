@@ -72,6 +72,22 @@ async function explorer(query = "") {
   };
 }
 
+test("only unqualified percentages share a drop-rate scale", async () => {
+  const { get, items } = await explorer();
+  const rows = get("#weapon-rows").innerHTML.split('<tr class="weapon-row"').slice(1);
+  assert.equal(rows.length, items.length);
+  for (const row of rows) {
+    const id = row.match(/data-id="([^"]+)"/)[1];
+    const rate = items.find((item) => item.id === id).rates[0];
+    const marker = row.match(/--chance:([^"]+)/)?.[1];
+    if (rate && /^\d+(?:\.\d+)?%$/.test(rate.value)) {
+      assert.equal(parseFloat(marker), parseFloat(rate.value), id);
+    } else {
+      assert.equal(marker, undefined, id);
+    }
+  }
+});
+
 test("item navigation keeps the current filter, order and shareable item", async () => {
   const { get, click, location, items } = await explorer("?category=Grenade&sort=name");
   const matches = items.filter(item => item.category === "Grenade").sort((a, b) => a.name.localeCompare(b.name));

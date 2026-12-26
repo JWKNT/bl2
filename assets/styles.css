@@ -482,7 +482,25 @@ main { padding-top: 1.75rem; }
   font-family: var(--mono);
 }
 
-.rate-card span { margin-top: 0; color: var(--muted-strong); }
+.rate-card > span { margin-top: 0; color: var(--muted-strong); }
+
+.weapon-row .rate-main:has(.rate-scale),
+.rate-card strong:has(.rate-scale) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6ch;
+  align-items: center;
+  text-align: right;
+  column-gap: .55rem;
+}
+
+.rate-card strong:has(.rate-scale) { width: 10rem; }
+
+.rate-main .rate-scale,
+.rate-card .rate-scale {
+  height: .32rem;
+  margin: 0;
+  background: linear-gradient(to right, var(--amber) var(--chance), var(--line) var(--chance));
+}
 
 .item-actions,
 .item-browse {
@@ -564,6 +582,7 @@ main { padding-top: 1.75rem; }
   }
 
   .weapon-cards {
+    container-type: inline-size;
     display: grid;
     gap: 0;
     border-top: 1px solid var(--line-strong);
@@ -612,6 +631,11 @@ main { padding-top: 1.75rem; }
     gap: 10px;
     padding-top: 7px;
     align-items: baseline;
+  }
+
+  .card-farm .rate-main { overflow-wrap: anywhere; }
+  @container (max-width: 19rem) {
+    .card-farm { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   }
 
   .dialog-grid {

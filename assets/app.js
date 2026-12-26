@@ -161,6 +161,13 @@
     return rate || { name: "See source", value: "N/A" };
   }
 
+  function rateLabel(rate) {
+    const label = escapeHtml(rate.value || "N/A");
+    // Costs, formulas and qualified rates do not share a probability scale.
+    if (!/^\d+(?:\.\d+)?%$/.test(rate.value) || !Number.isFinite(rate.percent)) return label;
+    return `<span class="rate-scale" aria-hidden="true" style="--chance:${rate.percent}%"></span>${label}`;
+  }
+
   function rowMarkup(weapon) {
     const source = primarySource(weapon);
     const rate = primaryRate(weapon);
@@ -189,7 +196,7 @@
           <span class="source-location">${escapeHtml(source.type || "Special")} · ${escapeHtml(source.location || "See details")}</span>
         </td>
         <td>
-          <span class="rate-main">${escapeHtml(rate.value)}</span>
+          <span class="rate-main">${rateLabel(rate)}</span>
           ${rateNote ? `<span class="rate-more">${escapeHtml(rateNote)}</span>` : ""}
         </td>
         <td><button class="details-button" type="button" data-open="${escapeHtml(weapon.id)}" aria-label="View ${escapeHtml(weapon.name)} details">→</button></td>
@@ -301,7 +308,7 @@
           ${weapon.rates.length
             ? weapon.rates.map((rate) => `
               <div class="rate-card">
-                <strong>${escapeHtml(rate.value || "N/A")}</strong>
+                <strong>${rateLabel(rate)}</strong>
                 <span>${escapeHtml(rate.name)}</span>
               </div>`).join("")
             : '<div class="rate-card"><strong>N/A</strong><span>See linked source</span></div>'}
