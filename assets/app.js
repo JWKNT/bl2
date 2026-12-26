@@ -85,10 +85,13 @@
   function renderFilterGroups() {
     els.groups.innerHTML = filterConfig
       .map(
-        ({ key, label }) => `
-          <section class="filter-group">
-            <h3>${escapeHtml(label)}</h3>
-            ${valuesFor(key)
+        ({ key, label }) => {
+          const options = valuesFor(key);
+          const expanded = key === "category" || key === "rarity";
+          return `
+          <details class="filter-group"${expanded ? " open" : ""}>
+            <summary>${escapeHtml(label)}<span class="filter-tally" data-tally="${key}" data-options="${options.length}">${options.length} options</span></summary>
+            ${options
               .map(
                 ({ value, display, count, rarity }) => `
                   <label class="filter-option"${rarity ? ` data-rarity="${escapeHtml(rarity)}"` : ""}>
@@ -99,7 +102,8 @@
                   </label>`,
               )
               .join("")}
-          </section>`,
+          </details>`;
+        },
       )
       .join("");
 
@@ -240,6 +244,10 @@
       )
       .join("");
     els.activeFilterCount.textContent = String(chips.length);
+    document.querySelectorAll("[data-tally]").forEach((tally) => {
+      const count = state.filters[tally.dataset.tally].size;
+      tally.textContent = count ? `${count} selected` : `${tally.dataset.options} options`;
+    });
   }
 
   function syncUrl() {
@@ -362,6 +370,7 @@
     }
     document.querySelectorAll("input[data-filter]").forEach((input) => {
       input.checked = state.filters[input.dataset.filter]?.has(input.value) || false;
+      if (input.checked) input.closest(".filter-group").open = true;
     });
   }
 
