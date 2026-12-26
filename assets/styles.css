@@ -256,19 +256,32 @@ main { padding-top: 1.75rem; }
 .rarity-badge {
   display: inline-block;
   padding: 0;
-  color: var(--blue-dark);
+  color: var(--rarity, var(--blue-dark));
   font: var(--text-ui, .875rem)/1.45 var(--ui, var(--serif));
 }
 
-.weapon-row .rarity-badge::before {
-  display: inline-block;
-  width: .45rem;
-  height: .45rem;
-  margin-right: .375rem;
-  background: currentColor;
-  vertical-align: .09em;
-  content: "";
+.item-mark {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+.item-type {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+.item-type .item-mark, .dialog-title .item-mark {
+  color: var(--rarity, var(--blue-dark));
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.dialog-title .item-mark { width: 1em; height: 1em; margin-right: .5rem; vertical-align: -.125em; }
+.filter-option .item-mark { margin-right: .5rem; vertical-align: -.25em; color: var(--muted-strong); }
+.filter-option:has(.item-mark) { padding-block: .35rem; }
+.filter-option:has(input:checked) .item-mark { color: var(--blue-dark); }
 
 .source-count {
   color: var(--blue-dark);
@@ -281,25 +294,25 @@ main { padding-top: 1.75rem; }
   font: var(--text-ui, .875rem)/1.45 var(--ui, var(--serif));
 }
 
-[data-rarity="d-epic"] .rarity-badge,
-[data-rarity="e-tech"] .rarity-badge {
-  color: var(--rarity-purple-ink);
+[data-rarity="d-epic"],
+[data-rarity="e-tech"] {
+  --rarity: var(--rarity-purple-ink);
 }
 
-[data-rarity="f-legendary"] .rarity-badge {
-  color: var(--amber);
+[data-rarity="f-legendary"] {
+  --rarity: var(--amber);
 }
 
-[data-rarity="g-seraph"] .rarity-badge {
-  color: var(--rarity-red-ink);
+[data-rarity="g-seraph"] {
+  --rarity: var(--rarity-red-ink);
 }
 
-[data-rarity="h-pearlescent"] .rarity-badge {
-  color: var(--rarity-teal-ink);
+[data-rarity="h-pearlescent"] {
+  --rarity: var(--rarity-teal-ink);
 }
 
-[data-rarity="i-effervescent"] .rarity-badge {
-  color: var(--rarity-blue-ink);
+[data-rarity="i-effervescent"] {
+  --rarity: var(--rarity-blue-ink);
 }
 
 .source-name,

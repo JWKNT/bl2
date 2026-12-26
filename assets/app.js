@@ -46,6 +46,19 @@
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#039;");
 
+  // Original category outlines, separate from the colour of the item’s rarity.
+  const marks = new Map([
+    ["Weapon", '<path d="m3 9 13-5 2 4-7 3-1 3-2 1 2 4-3 1-3-7-1 1-1-4zM17 5l4-1 1 2-4 1M9 12l4-1-.5 3-2 .7"/>'],
+    ["Grenade", '<path d="M9 7V4h6v3m-6 0-4 4v6l4 4h6l4-4v-6l-4-4zM15 4h3l3 6M5 13h14M10 8v12m4-12v12"/>'],
+    ["Shield", '<path d="m12 2 8 3v6c0 4-3 8-8 11-5-3-8-7-8-11V5zM8 8l4-1.6L16 8v3c0 2-1.5 4-4 6-2.5-2-4-4-4-6z"/>'],
+    ["Class Mod", '<path d="m12 2 9 5v10l-9 5-9-5V7zM8 12h8m-4-4v8"/>'],
+    ["Relic", '<path d="m3 9 5-5h8l5 5-9 12zM3 9h18M8 9l4-5 4 5-4 12z"/>'],
+  ]);
+  function categoryMark(category) {
+    const shape = marks.get(category);
+    return shape ? `<svg class="item-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${shape}</svg>` : "";
+  }
+
   function valuesFor(key) {
     const byValue = new Map();
     for (const weapon of weapons) {
@@ -81,7 +94,7 @@
                   <label class="filter-option"${rarity ? ` data-rarity="${escapeHtml(rarity)}"` : ""}>
                     <input type="checkbox" data-filter="${escapeHtml(key)}" value="${escapeHtml(value)}" />
                     <span class="fake-check" aria-hidden="true"></span>
-                    <span${rarity ? ' class="rarity-badge"' : ""}>${escapeHtml(display)}</span>
+                    <span${rarity ? ' class="rarity-badge"' : ""}>${key === "category" ? categoryMark(value) : ""}${escapeHtml(display)}</span>
                     <span class="option-count">${count}</span>
                   </label>`,
               )
@@ -165,8 +178,11 @@
           <span class="content-tag">${escapeHtml(weapon.contentShort)}</span>
         </td>
         <td>
-          <span class="rarity-badge">${escapeHtml(weapon.rarity)}</span> <span class="category-label">${escapeHtml(weapon.category)}</span>
-          <span class="meta-line">${escapeHtml(type)}</span>
+          <div class="item-type">
+            ${categoryMark(weapon.category)}
+            <div><span class="rarity-badge">${escapeHtml(weapon.rarity)}</span> <span class="category-label">${escapeHtml(weapon.category)}</span>
+            <span class="meta-line">${escapeHtml(type)}</span></div>
+          </div>
         </td>
         <td>
           <span class="source-name">${escapeHtml(source.name)}${extraSources ? ` <span class="source-count" title="${extraSources} more source${extraSources === 1 ? "" : "s"}">+${extraSources}</span>` : ""}</span>
@@ -248,7 +264,7 @@
     if (!weapon) return;
     const type = [weapon.manufacturer, weapon.type].filter(value => value && value !== "—").join(" · ");
     els.dialogContent.innerHTML = `
-      <h2 class="dialog-title" id="dialog-title">${escapeHtml(weapon.name)}</h2>
+      <h2 class="dialog-title" id="dialog-title" data-rarity="${escapeHtml(weapon.rarityKey)}">${categoryMark(weapon.category)}${escapeHtml(weapon.name)}</h2>
       <div class="dialog-meta" data-rarity="${escapeHtml(weapon.rarityKey)}">
         <span><b class="rarity-badge">${escapeHtml(weapon.rarity)}</b> ${escapeHtml(weapon.category)}</span>
         ${type ? `<span>${escapeHtml(type)}</span>` : ""}
