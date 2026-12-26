@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/base.css?v=20261009-reading-folio" />
     <link rel="stylesheet" href="https://jehlp.net/site-theme/v2/components.css">
     <script src="https://jehlp.net/site-theme/v2/components.js" defer></script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261225-farming" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261225-inspect" />
   </head>
   <body data-site-tone="ochre">
     <a class="skip-link" href="#results">Skip to items</a>
@@ -110,11 +110,19 @@
     <dialog class="weapon-dialog ui-dialog" data-dialog id="weapon-dialog" aria-labelledby="dialog-title">
       <form method="dialog" id="weapon-dismiss" class="ui-dialog-dismiss"><button id="dialog-close" aria-label="Close item details">×</button></form>
       <div class="dialog-shell ui-dialog-body">
-        <div id="dialog-content"></div>
+        <div id="dialog-content" aria-live="polite"></div>
+        <div class="item-actions">
+          <a class="source-link" id="source-link" target="_blank" rel="noreferrer">Open source page <span class="ui-link-arrow" aria-hidden="true"></span></a>
+          <nav class="item-browse" id="item-browse" aria-label="Browse matching items">
+            <button type="button" id="previous-item" aria-label="Previous item">←</button>
+            <span id="item-position"></span>
+            <button type="button" id="next-item" aria-label="Next item">→</button>
+          </nav>
+        </div>
       </div>
     </dialog>
 
     <script src="data/items.js?v=20260722.1"></script>
-    <script src="assets/app.js?v=20261225-farming"></script>
+    <script src="assets/app.js?v=20261225-inspect"></script>
   </body>
 </html>

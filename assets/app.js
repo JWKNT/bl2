@@ -31,6 +31,11 @@
     filters: document.querySelector("#filters"),
     dialog: document.querySelector("#weapon-dialog"),
     dialogContent: document.querySelector("#dialog-content"),
+    itemBrowse: document.querySelector("#item-browse"),
+    itemPosition: document.querySelector("#item-position"),
+    previous: document.querySelector("#previous-item"),
+    next: document.querySelector("#next-item"),
+    sourceLink: document.querySelector("#source-link"),
   };
 
   const escapeHtml = (value) =>
@@ -51,6 +56,7 @@
         byValue.set(value, {
           value,
           display,
+          rarity: key === "rarity" ? weapon.rarityKey : null,
           count: 0,
           order: key === "category" ? weapon.categoryOrder : weapon.contentOrder,
         });
@@ -71,11 +77,11 @@
             <h3>${escapeHtml(label)}</h3>
             ${valuesFor(key)
               .map(
-                ({ value, display, count }) => `
-                  <label class="filter-option">
+                ({ value, display, count, rarity }) => `
+                  <label class="filter-option"${rarity ? ` data-rarity="${escapeHtml(rarity)}"` : ""}>
                     <input type="checkbox" data-filter="${escapeHtml(key)}" value="${escapeHtml(value)}" />
                     <span class="fake-check" aria-hidden="true"></span>
-                    <span>${escapeHtml(display)}</span>
+                    <span${rarity ? ' class="rarity-badge"' : ""}>${escapeHtml(display)}</span>
                     <span class="option-count">${count}</span>
                   </label>`,
               )
@@ -163,7 +169,7 @@
           <span class="meta-line">${escapeHtml(type)}</span>
         </td>
         <td>
-          <span class="source-name">${escapeHtml(source.name)}${extraSources ? ` +${extraSources}` : ""}</span>
+          <span class="source-name">${escapeHtml(source.name)}${extraSources ? ` <span class="source-count" title="${extraSources} more source${extraSources === 1 ? "" : "s"}">+${extraSources}</span>` : ""}</span>
           <span class="source-location">${escapeHtml(source.type || "Special")} · ${escapeHtml(source.location || "See details")}</span>
         </td>
         <td>
@@ -240,15 +246,14 @@
   function openWeapon(id, updateHash = true) {
     const weapon = weapons.find((item) => item.id === id);
     if (!weapon) return;
+    const type = [weapon.manufacturer, weapon.type].filter(value => value && value !== "—").join(" · ");
     els.dialogContent.innerHTML = `
       <h2 class="dialog-title" id="dialog-title">${escapeHtml(weapon.name)}</h2>
       <div class="dialog-meta" data-rarity="${escapeHtml(weapon.rarityKey)}">
+        <span><b class="rarity-badge">${escapeHtml(weapon.rarity)}</b> ${escapeHtml(weapon.category)}</span>
+        ${type ? `<span>${escapeHtml(type)}</span>` : ""}
         <span>${escapeHtml(weapon.contentShort)}</span>
-        <span>${escapeHtml(weapon.category)}</span>
-        <span class="rarity-badge">${escapeHtml(weapon.rarity)}</span>
-        <span>${escapeHtml(weapon.manufacturer)}</span>
-        <span>${escapeHtml(weapon.type)}</span>
-        ${weapon.elements.map((element) => `<span>${escapeHtml(element)}</span>`).join("")}
+        ${weapon.elements.length ? `<span>${escapeHtml(weapon.elements.join(", "))}</span>` : ""}
       </div>
       <div class="dialog-grid">
         <section class="dialog-section">
@@ -272,9 +277,23 @@
             : '<div class="rate-card"><strong>N/A</strong><span>See linked source</span></div>'}
         </section>
         ${weapon.note ? `<div class="note-card"><strong>Field note:</strong> ${escapeHtml(weapon.note)}</div>` : ""}
-      </div>
-      <a class="source-link" href="${escapeHtml(weapon.sourceUrl)}" target="_blank" rel="noreferrer">Open source page <span class="ui-link-arrow" aria-hidden="true"></span></a>`;
-    els.dialog.showModal();
+      </div>`;
+    els.sourceLink.href = weapon.sourceUrl;
+    const matches = filteredWeapons();
+    const index = matches.findIndex((item) => item.id === id);
+    els.itemBrowse.hidden = index < 0 || matches.length < 2;
+    els.itemPosition.textContent = `${index + 1} / ${matches.length}`;
+    for (const [button, target] of [[els.previous, matches[index - 1]], [els.next, matches[index + 1]]]) {
+      button.disabled = !target;
+      button.title = target?.name ?? "";
+      button.dataset.open = target?.id ?? "";
+    }
+    if (!els.dialog.open) els.dialog.showModal();
+    else {
+      if (els.previous.disabled) els.next.focus();
+      if (els.next.disabled) els.previous.focus();
+      els.dialog.scrollTop = 0;
+    }
     if (updateHash) history.replaceState(null, "", `${location.pathname}${location.search}#${weapon.id}`);
   }
 

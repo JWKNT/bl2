@@ -72,6 +72,20 @@ async function explorer(query = "") {
   };
 }
 
+test("item navigation keeps the current filter, order and shareable item", async () => {
+  const { get, click, location, items } = await explorer("?category=Grenade&sort=name");
+  const matches = items.filter(item => item.category === "Grenade").sort((a, b) => a.name.localeCompare(b.name));
+  click(get("#weapon-rows").children[0]);
+  assert.equal(get("#previous-item").disabled, true);
+  assert.equal(get("#item-position").textContent, `1 / ${matches.length}`);
+  click(get("#next-item"));
+  assert.equal(location.hash, `#${matches[1].id}`);
+  assert.equal(location.searchParams.get("category"), "Grenade");
+  assert.equal(get("#source-link").href, matches[1].sourceUrl);
+  click(get("#previous-item"));
+  assert.equal(location.hash, `#${matches[0].id}`);
+});
+
 test("unknown shared-link filter values cannot break the item catalogue", async () => {
   const { get, location, items } = await explorer("?contentKey=removed-expansion&category=unknown&sort=invalid#about");
   assert.equal(get("#result-count").textContent, String(items.length));

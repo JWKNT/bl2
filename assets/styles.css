@@ -229,7 +229,7 @@ main { padding-top: 1.75rem; }
 }
 
 .weapon-row td {
-  padding: .7rem .625rem;
+  padding: .6rem .625rem;
   overflow-wrap: anywhere;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
@@ -258,6 +258,22 @@ main { padding-top: 1.75rem; }
   padding: 0;
   color: var(--blue-dark);
   font: var(--text-ui, .875rem)/1.45 var(--ui, var(--serif));
+}
+
+.weapon-row .rarity-badge::before {
+  display: inline-block;
+  width: .45rem;
+  height: .45rem;
+  margin-right: .375rem;
+  background: currentColor;
+  vertical-align: .09em;
+  content: "";
+}
+
+.source-count {
+  color: var(--blue-dark);
+  font: var(--text-meta)/1.4 var(--mono);
+  white-space: nowrap;
 }
 
 .category-label {
@@ -346,14 +362,18 @@ main { padding-top: 1.75rem; }
 .dialog-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem .5rem;
-  margin-bottom: 18px;
+  gap: .375rem .625rem;
+  margin-bottom: 1.25rem;
 }
 
 .dialog-meta span {
-  padding: 0 9px 0 0;
-  color: var(--muted);
+  color: var(--muted-strong);
   font: var(--text-ui, .875rem)/1.45 var(--ui, var(--serif));
+}
+
+.dialog-meta span + span {
+  border-left: 1px solid var(--line-strong);
+  padding-left: .625rem;
 }
 
 .dialog-grid {
@@ -409,9 +429,46 @@ main { padding-top: 1.75rem; }
   font-variant: normal;
 }
 
+/* A source and a rate do not necessarily appear in the same order. */
+.rate-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .125rem .75rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.rate-card strong {
+  order: 1;
+  color: var(--amber);
+  font-family: var(--mono);
+}
+
+.rate-card span { margin-top: 0; color: var(--muted-strong); }
+
+.item-actions,
+.item-browse {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+}
+
+.item-actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.item-browse {
+  color: var(--muted-strong);
+  font: var(--text-ui, .875rem)/1.4 var(--mono);
+}
+
+.item-browse[hidden] { display: none; }
+.item-browse button { min-width: 2.25rem; font-size: 1.125rem; }
+
 .source-link {
   display: inline-block;
-  margin-top: 13px;
   padding-block: 5px;
   color: var(--blue);
   font: 600 var(--text-ui, .875rem)/1.4 var(--ui, var(--serif));
